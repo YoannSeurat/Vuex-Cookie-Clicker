@@ -7,6 +7,8 @@ import CookiesPerSecond from './components/CookiesPerSecondComponent.vue'
 // import DoubleCookies from './components/DoubleCookiesComponent.vue'
 import Upgrade from './components/UpgradeComponent.vue'
 
+const cookieImage = `${import.meta.env.BASE_URL}cookie.png`
+
 const store = useStore()
 
 onMounted(() => {
@@ -46,7 +48,7 @@ onBeforeUnmount(() => {
   </button>
   -->
 
-  <img src="/cookie.png" alt="cookie" @click="$store.commit('cookies/addCookie')" />
+  <img :src="cookieImage" alt="cookie" @click="$store.commit('cookies/addCookie')" />
 
   <br /><br />
 
