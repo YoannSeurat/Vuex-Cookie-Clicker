@@ -1,8 +1,8 @@
-# Vuex Cookie Clicker
+# Cookie Clicker
 
-Un _Cookie Clicker_ pour tous les amateurs de cookies qui n'ont pas le temps de cuisiner.
+Un *Cookie Clicker* pour tous les amateurs de cookies qui n'ont pas le temps de cuisiner.
 
-![Home Page](public/homepage.png)
+![Home page screenshot](public/homepage.png)
 
 ---
 
@@ -17,16 +17,10 @@ Un _Cookie Clicker_ pour tous les amateurs de cookies qui n'ont pas le temps de 
 npm install
 ```
 
-### Lancer le serveur de développement
+### Lancer le serveur de dev
 
 ```bash
 npm run dev
 ```
 
 L'application sera accessible sur `http://localhost:5173`.
-
----
-
-## Scripts Disponibles
-
-`npm run dev`, `npm run build`, `npm run format`
