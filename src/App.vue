@@ -13,10 +13,15 @@ const store = useStore()
 onMounted(() => {
   store.dispatch('cookies/startAutoProduction')
 })
-
 onBeforeUnmount(() => {
   store.dispatch('cookies/stopAutoProduction')
 })
+
+const handleCookieKeydown = (event) => {
+  if (event.repeat && (event.key === 'Enter' || event.key === ' ')) {
+    event.preventDefault()
+  }
+}
 </script>
 
 <template>
@@ -34,7 +39,7 @@ onBeforeUnmount(() => {
     </div>
   </div>
 
-  <button class="transparent" @click="$store.commit('cookies/addCookie')">
+  <button class="transparent" @click="$store.commit('cookies/addCookie')" @keydown="handleCookieKeydown">
     <img :src="cookieImage" alt="cookie"/>
   </button>
 
