@@ -55,5 +55,5 @@ const handleReset = () => {
 
   <br /><br />
 
-  <Upgrade v-for="upgrade in $store.state.upgrades.upgrades" :key="upgrade.name" :upgrade="upgrade" />
+  <Upgrade v-for="upgrade in $store.getters['upgrades/visibleUpgrades']" :key="upgrade.name" :upgrade="upgrade" />
 </template>

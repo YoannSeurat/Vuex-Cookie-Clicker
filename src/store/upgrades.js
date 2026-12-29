@@ -67,6 +67,7 @@ export default {
         description: 'Tout ce chemin et vous venez à pein d\'arriver à l\'équivalent de la fortune de la personne la plus riche de France, type shit',
         cost: 184_000_000_000, // environ sa vraie fortune btw
         cookiesPerSecond: 1,
+        requires: 'Constellation',
       },
     ],
   },
@@ -76,6 +77,12 @@ export default {
         (total, upgrade) => total + upgrade.cookiesPerSecond * (upgrade.count ?? 0),
         0,
       ),
+    visibleUpgrades: (state) =>
+      state.upgrades.filter((upgrade) => {
+        if (!upgrade.requires) return true
+        const required = state.upgrades.find((u) => u.name === upgrade.requires)
+        return (required?.count ?? 0) > 0
+      }),
   },
   mutations: {
     addUpgrades(state, { name, count }) {
