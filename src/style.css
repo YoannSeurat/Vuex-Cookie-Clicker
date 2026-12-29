@@ -24,6 +24,11 @@ button {
   background-color: #e5a04b21;
   align-self: center;
 }
+button.transparent {
+  border: none;
+  background-color: transparent;
+  padding: 0;
+}
 img {
   display: block;
   margin: auto;
@@ -48,7 +53,7 @@ img:active {
   backdrop-filter: blur(8px);
   align-self: center;
 }
-.line {
+.row {
   display: flex;
   gap: 10px;
   align-items: center;

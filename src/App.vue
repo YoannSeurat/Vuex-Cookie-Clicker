@@ -23,21 +23,20 @@ onBeforeUnmount(() => {
   <h1>Cookie Clicker</h1>
 
   <div class="sticky">
-    <div class="line center">
+    <div class="row center">
       <Cookies class="strong" />
       <p>cookies</p>
     </div>
 
-    <div class="line center">
+    <div class="row center">
       <CookiesPerSecond />
       <p>cookies/seconde</p>
     </div>
   </div>
 
+  <button class="transparent" @click="$store.commit('cookies/addCookie')">
+    <img :src="cookieImage" alt="cookie"/>
   </button>
-  -->
-
-  <img :src="cookieImage" alt="cookie" @click="$store.commit('cookies/addCookie')" />
 
   <br /><br />
 
