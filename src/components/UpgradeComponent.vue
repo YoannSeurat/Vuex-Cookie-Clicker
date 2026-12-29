@@ -30,9 +30,8 @@ export default {
       </div>
       <p>{{ upgrade.description }}</p>
       <p>+ {{ formatNumber(upgrade.cookiesPerSecond) }} cookies/seconde</p>
-      <p>Coût: {{ formatNumber(upgrade.cost) }} cookies</p>
     </div>
-    <div class="row center">
+    <div class="row center buy-buttons">
       <BuyButton :upgrade-name="upgrade.name" :upgradeCost="upgrade.cost" :count="1"></BuyButton>
       <BuyButton :upgrade-name="upgrade.name" :upgradeCost="upgrade.cost" :count="5"></BuyButton>
       <BuyButton :upgrade-name="upgrade.name" :upgradeCost="upgrade.cost" :count="10"></BuyButton>
