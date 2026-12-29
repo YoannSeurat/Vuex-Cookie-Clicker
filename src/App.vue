@@ -1,5 +1,5 @@
 <script setup>
-import { onBeforeUnmount, onMounted, watch } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, watch } from 'vue'
 import { useStore } from 'vuex'
 
 import Cookies from './components/CookiesComponent.vue'
@@ -22,6 +22,20 @@ watch(
     }
   },
   { immediate: true },
+)
+
+watch(
+  () => store.getters['upgrades/visibleUpgrades'].length,
+  async (newCount, oldCount) => {
+    if (newCount > oldCount) {
+      await nextTick()
+      const cards = document.querySelectorAll('.upgrade')
+      const lastCard = cards[cards.length - 1]
+      if (lastCard) {
+        lastCard.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      }
+    }
+  },
 )
 
 onMounted(() => {
