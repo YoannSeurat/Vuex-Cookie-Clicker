@@ -46,5 +46,16 @@ export default createStore({
     cookies,
     upgrades,
   },
+  actions: {
+    resetProgress({ commit }) {
+      commit('cookies/setCookies', 0)
+      commit('upgrades/setUpgradeCounts', {})
+      try {
+        localStorage.removeItem(STORAGE_KEY)
+      } catch {
+        // Ignore storage errors
+      }
+    },
+  },
   plugins: [localStoragePlugin],
 })

@@ -22,9 +22,19 @@ const handleCookieKeydown = (event) => {
     event.preventDefault()
   }
 }
+
+const handleReset = () => {
+  if (window.confirm('Voulez-vous vraiment perdre tous vos cookies et votre progression ?')) {
+    store.dispatch('resetProgress')
+  }
+}
 </script>
 
 <template>
+  <button class="reset-button" @click="handleReset">
+    Recommencer à zéro
+  </button>
+
   <h1>Cookie Clicker</h1>
 
   <div class="sticky">
