@@ -4,7 +4,6 @@ import { useStore } from 'vuex'
 
 import Cookies from './components/CookiesComponent.vue'
 import CookiesPerSecond from './components/CookiesPerSecondComponent.vue'
-// import DoubleCookies from './components/DoubleCookiesComponent.vue'
 import Upgrade from './components/UpgradeComponent.vue'
 
 const cookieImage = `${import.meta.env.BASE_URL}cookie.png`
@@ -35,16 +34,6 @@ onBeforeUnmount(() => {
     </div>
   </div>
 
-  <!--
-  <div class="line hidden">
-    <p>Le double de vos cookies :</p>
-    <DoubleCookies></DoubleCookies>
-  </div>
-
-  <button class="hidden" @click="$store.dispatch('cookies/addCookieWithDelay')">Cuisiner</button>
-
-  <button class="hidden" @click="$store.commit('cookies/addCookie')">
-    Cuisiner instantanément
   </button>
   -->
 

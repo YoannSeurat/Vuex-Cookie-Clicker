@@ -7,7 +7,6 @@ export default {
     cookiesPerSecond: 0,
   },
   getters: {
-    doubleCookies: (state) => state.cookies * 2,
   },
   mutations: {
     addCookie(state) {
@@ -21,11 +20,6 @@ export default {
     },
   },
   actions: {
-    addCookieWithDelay({ commit }) {
-      setTimeout(() => {
-        commit('addCookie')
-      }, 1000)
-    },
     startAutoProduction({ commit, rootGetters }) {
       if (productionInterval) return
 
