@@ -82,6 +82,16 @@ export default {
       const upgrade = state.upgrades.find((upgrade) => upgrade.name === name)
       upgrade.count = (upgrade.count ?? 0) + count
     },
+    setUpgradeCounts(state, counts) {
+      state.upgrades.forEach((upgrade) => {
+        const savedCount = counts?.[upgrade.name]
+        if (typeof savedCount === 'number' && savedCount > 0) {
+          upgrade.count = savedCount
+        } else {
+          delete upgrade.count
+        }
+      })
+    },
   },
   actions: {
     buyUpgrades({ commit, rootState }, { name, count = 1 }) {

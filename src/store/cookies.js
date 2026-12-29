@@ -18,6 +18,9 @@ export default {
     spendCookies(state, count) {
       state.cookies -= count
     },
+    setCookies(state, count) {
+      state.cookies = count
+    },
   },
   actions: {
     startAutoProduction({ commit, rootGetters }) {
