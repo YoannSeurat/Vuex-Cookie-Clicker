@@ -3,79 +3,94 @@ export default {
   state: {
     upgrades: [
       {
-        id: 1,
+        name: 'Four',
+        description: 'Un autre four pour cuire encore plus de cookies',
+        cost: 30,
+        cookiesPerSecond: 0.2,
+      },
+      {
         name: 'Thermomix',
         description: 'Un robot cuiseur basique pour vous aider',
-        cost: 30,
+        cost: 100,
         cookiesPerSecond: 1,
-        count: 0,
       },
       {
-        id: 2,
         name: 'Amateur de cuisine',
-        description: 'Un commis de cuisine amateur qui travaille à votre place',
-        cost: 75,
-        cookiesPerSecond: 3,
-        count: 0,
+        description: 'Un commis de cuisine qui travaille pour vous',
+        cost: 500,
+        cookiesPerSecond: 7,
       },
       {
-        id: 3,
+        name: 'Fournisseur',
+        description: 'Un partenariat avec un fournisseur local pour avoir les ingrédients plus rapidement',
+        cost: 1_000,
+        cookiesPerSecond: 20,
+      },
+      {
         name: 'Cuisinier professionnel',
-        description: 'Philippe Etchebest en personne dans votre cuisine',
-        cost: 200,
-        cookiesPerSecond: 12,
-        count: 0,
+        description: 'Philippe Etchebest en personne dans votre cuisine (la chance)',
+        cost: 10_000,
+        cookiesPerSecond: 250,
       },
       {
-        id: 4,
-        name: 'Robot cuisinier dernier cri',
-        description:
-          'Du matos de compétition qui vous donne un avantage non négligeable sur la compétition',
-        cost: 1000,
-        cookiesPerSecond: 75,
-        count: 0,
+        name: 'Robot dernier cri',
+        description: 'Un robot boosté à l\'IA parce que de toute façon on va tous se faire remplacer et l\'humanité est foutue... mais bref',
+        cost: 250_000,
+        cookiesPerSecond: 8_000, //31
       },
       {
-        id: 5,
-        name: 'La terre entière',
-        description:
-          'Littéralement toute la population de la terre (ou presque) sous votre commande pour cuisiner des cookies',
-        cost: 100000,
-        cookiesPerSecond: 500,
-        count: 0,
+        name: 'Usine',
+        description: 'Tout un bâtiment rempli d\'employés et de machines qui ne font que des cookies toute la journée',
+        cost: 2_000_000,
+        cookiesPerSecond: 70_000, //28
       },
       {
-        id: 6,
+        name: 'Ville',
+        description: 'Une ville de taille moyenne reconvertie uniquement pour votre production de cookies',
+        cost: 30_000_000,
+        cookiesPerSecond: 1_300_000, //23
+      },
+      {
+        name: 'La Terre entière',
+        description: 'Littéralement toute la population de la Terre sous votre commande, vous êtes le roi du monde, les gens vous acclament',
+        cost: 200_000_000,
+        cookiesPerSecond: 10_000_000, //20
+      },
+      {
+        name: 'Constellation',
+        description: 'Rien ne vous arrêtera 😈 vous voulez toujours plus 🤑 vous allez conquérir des planètes lointaines et inconnues au profit de vos cookies et du capitalisme',
+        cost: 1_000_000_000,
+        cookiesPerSecond: 75_000_000, //13
+      },
+      {
         name: 'Bernard Arnault',
-        description: '',
-        cost: 1000000000,
-        cookiesPerSecond: 10000,
-        count: 0,
+        description: 'Tout ce chemin et vous venez à pein d\'arriver à l\'équivalent de la fortune de la personne la plus riche de France, type shit',
+        cost: 184_000_000_000, // environ sa vraie fortune btw
+        cookiesPerSecond: 1,
       },
     ],
   },
   getters: {
-    upgradeInfo: (state) => (id) => state.upgrades.find((upgrade) => upgrade.id === id),
     cookiesPerSecond: (state) =>
       state.upgrades.reduce(
-        (total, upgrade) => total + upgrade.cookiesPerSecond * upgrade.count,
+        (total, upgrade) => total + upgrade.cookiesPerSecond * (upgrade.count ?? 0),
         0,
       ),
   },
   mutations: {
-    addUpgrades(state, { id, count }) {
-      const upgrade = state.upgrades.find((upgrade) => upgrade.id === id)
-      upgrade.count += count
+    addUpgrades(state, { name, count }) {
+      const upgrade = state.upgrades.find((upgrade) => upgrade.name === name)
+      upgrade.count = (upgrade.count ?? 0) + count
     },
   },
   actions: {
-    buyUpgrades({ commit, rootState }, { id, count = 1 }) {
-      const upgrade = rootState.upgrades.upgrades.find((upgrade) => upgrade.id === id)
+    buyUpgrades({ commit, rootState }, { name, count = 1 }) {
+      const upgrade = rootState.upgrades.upgrades.find((upgrade) => upgrade.name === name)
       const totalCost = upgrade.cost * count
 
       if (rootState.cookies.cookies < totalCost) return false
 
-      commit('addUpgrades', { id, count })
+      commit('addUpgrades', { name, count })
       commit('cookies/spendCookies', totalCost, { root: true })
       return true
     },

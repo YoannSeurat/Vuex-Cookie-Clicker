@@ -40,5 +40,5 @@ onBeforeUnmount(() => {
 
   <br /><br />
 
-  <Upgrade v-for="upgrade in $store.state.upgrades.upgrades" :key="upgrade.id" :upgrade="upgrade" />
+  <Upgrade v-for="upgrade in $store.state.upgrades.upgrades" :key="upgrade.name" :upgrade="upgrade" />
 </template>
