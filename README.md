@@ -2,7 +2,7 @@
 
 Un *Cookie Clicker* pour tous les amateurs de cookies qui n'ont pas le temps de cuisiner.
 
-![Home page screenshot](public/homepage.png)
+![Home page screenshot](homepage.png)
 
 ---
 
