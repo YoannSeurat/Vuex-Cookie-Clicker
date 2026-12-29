@@ -10,6 +10,11 @@ body {
   display: flex;
   flex-direction: column;
 }
+@media only screen and (max-width: 1000px)  {
+  #app {
+    padding: 0 7%;
+  }
+}
 
 h1 {
   text-align: center;
@@ -43,13 +48,29 @@ img {
   margin: auto;
   width: 150px;
   cursor: pointer;
-  transition: 0.2s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  img {
+    transition: transform 0.2s;
+    animation:
+      cookie-spin 30s linear infinite,
+      cookie-pulse 1s ease-in-out infinite alternate;
+  }
 }
 img:hover {
-  transform: scale(1.05);
+  transform: scale(1.1);
 }
 img:active {
-  transform: scale(0.9);
+  transform: scale(0.95);
+}
+
+@keyframes cookie-spin {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+@keyframes cookie-pulse {
+  from { scale: 0.95; }
+  to { scale: 1.05; }
 }
 
 .sticky {
@@ -92,15 +113,8 @@ img:active {
   align-items: stretch;
   margin-top: 12px;
 }
-
 .buy-buttons button {
   margin: 0;
   flex: 1 1 150px;
   max-width: 100%;
-}
-
-@media only screen and (max-width: 1000px)  {
-  #app {
-    padding: 0 7%;
-  }
 }

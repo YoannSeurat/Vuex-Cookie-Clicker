@@ -34,7 +34,7 @@ export default {
     <div class="row center buy-buttons">
       <BuyButton :upgrade-name="upgrade.name" :upgradeCost="upgrade.cost" :count="1"></BuyButton>
       <BuyButton :upgrade-name="upgrade.name" :upgradeCost="upgrade.cost" :count="5"></BuyButton>
-      <BuyButton :upgrade-name="upgrade.name" :upgradeCost="upgrade.cost" :count="10"></BuyButton>
+      <BuyButton :upgrade-name="upgrade.name" :upgradeCost="upgrade.cost" count="max"></BuyButton>
     </div>
   </div>
 </template>

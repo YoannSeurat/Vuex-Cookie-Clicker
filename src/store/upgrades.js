@@ -85,6 +85,8 @@ export default {
   },
   actions: {
     buyUpgrades({ commit, rootState }, { name, count = 1 }) {
+      if (count <= 0) return false
+
       const upgrade = rootState.upgrades.upgrades.find((upgrade) => upgrade.name === name)
       const totalCost = upgrade.cost * count
 

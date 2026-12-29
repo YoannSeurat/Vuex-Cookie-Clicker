@@ -12,13 +12,25 @@ export default {
       required: true,
     },
     count: {
-      type: Number,
+      type: [Number, String],
       required: true,
     },
   },
   computed: {
+    isMax() {
+      return this.count === 'max'
+    },
+    effectiveCount() {
+      if (this.isMax) {
+        return Math.floor(this.$store.state.cookies.cookies / this.upgradeCost)
+      }
+      return this.count
+    },
+    totalCost() {
+      return this.upgradeCost * this.effectiveCount
+    },
     canAfford() {
-      return this.$store.state.cookies.cookies >= this.upgradeCost * this.count
+      return this.effectiveCount > 0 && this.$store.state.cookies.cookies >= this.totalCost
     },
   },
   methods: {
@@ -30,9 +42,14 @@ export default {
 </script>
 
 <template>
-  <button :disabled="!canAfford" @click="$store.dispatch('upgrades/buyUpgrades', { name: upgradeName, count: count })">
-    Acheter {{ count }}
+  <button :disabled="!canAfford" @click="$store.dispatch('upgrades/buyUpgrades', { name: upgradeName, count: effectiveCount })">
+    <template v-if="isMax">
+      Acheter max ({{ formatNumber(effectiveCount) }})
+    </template>
+    <template v-else>
+      Acheter {{ formatNumber(effectiveCount) }}
+    </template>
     <br>
-    ({{ formatNumber(upgradeCost*count) }} cookies)
+    ({{ formatNumber(totalCost) }} cookies)
   </button>
 </template>
