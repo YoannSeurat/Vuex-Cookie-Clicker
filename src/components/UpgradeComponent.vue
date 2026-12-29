@@ -25,7 +25,7 @@ export default {
   <div class="upgrade">
     <div>
       <div class="row">
-        <p>{{ formatNumber(upgrade.count ?? 0) }}</p>
+        <p class="big">{{ formatNumber(upgrade.count ?? 0) }}</p>
         <h3>{{ upgrade.name }}</h3>
       </div>
       <p>{{ upgrade.description }}</p>
