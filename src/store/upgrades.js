@@ -83,6 +83,10 @@ export default {
         const required = state.upgrades.find((u) => u.name === upgrade.requires)
         return (required?.count ?? 0) > 0
       }),
+    hasBernardArnault: (state) => {
+      const bernard = state.upgrades.find((u) => u.name === 'Bernard Arnault')
+      return (bernard?.count ?? 0) > 0
+    },
   },
   mutations: {
     addUpgrades(state, { name, count }) {

@@ -1,5 +1,5 @@
 <script setup>
-import { onBeforeUnmount, onMounted } from 'vue'
+import { onBeforeUnmount, onMounted, watch } from 'vue'
 import { useStore } from 'vuex'
 
 import Cookies from './components/CookiesComponent.vue'
@@ -7,14 +7,30 @@ import CookiesPerSecond from './components/CookiesPerSecondComponent.vue'
 import Upgrade from './components/UpgradeComponent.vue'
 
 const cookieImage = `${import.meta.env.BASE_URL}cookie.png`
+const evilBernardImage = `${import.meta.env.BASE_URL}evil-bernard-arnault.jpg`
 
 const store = useStore()
+
+watch(
+  () => store.getters['upgrades/hasBernardArnault'],
+  (hasBernard) => {
+    document.body.classList.toggle('evil-bernard', hasBernard)
+    if (hasBernard) {
+      document.body.style.setProperty('--evil-bg', `url("${evilBernardImage}")`)
+    } else {
+      document.body.style.removeProperty('--evil-bg')
+    }
+  },
+  { immediate: true },
+)
 
 onMounted(() => {
   store.dispatch('cookies/startAutoProduction')
 })
 onBeforeUnmount(() => {
   store.dispatch('cookies/stopAutoProduction')
+  document.body.classList.remove('evil-bernard')
+  document.body.style.removeProperty('--evil-bg')
 })
 
 const handleCookieKeydown = (event) => {

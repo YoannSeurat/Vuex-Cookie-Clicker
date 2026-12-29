@@ -5,6 +5,12 @@
 body {
   background-color: #f3f3f3;
 }
+body.evil-bernard {
+  background-image: var(--evil-bg);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
 #app {
   padding: 0 27%;
   display: flex;
