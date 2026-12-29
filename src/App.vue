@@ -16,9 +16,9 @@ watch(
   (hasBernard) => {
     document.body.classList.toggle('evil-bernard', hasBernard)
     if (hasBernard) {
-      document.body.style.setProperty('--evil-bg', `url("${evilBernardImage}")`)
+      document.body.style.backgroundImage = `url("${evilBernardImage}")`
     } else {
-      document.body.style.removeProperty('--evil-bg')
+      document.body.style.removeProperty('background-image')
     }
   },
   { immediate: true },
@@ -44,7 +44,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   store.dispatch('cookies/stopAutoProduction')
   document.body.classList.remove('evil-bernard')
-  document.body.style.removeProperty('--evil-bg')
+  document.body.style.removeProperty('background-image')
 })
 
 const handleCookieKeydown = (event) => {
