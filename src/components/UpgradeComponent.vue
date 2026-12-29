@@ -1,7 +1,12 @@
 <script>
+import BuyButton from './BuyButtonComponent.vue'
+
 const numberFormatter = new Intl.NumberFormat('fr-FR')
 
 export default {
+  components: {
+    BuyButton,
+  },
   props: {
     upgrade: {
       type: Object,
@@ -28,15 +33,9 @@ export default {
       <p>Coût: {{ formatNumber(upgrade.cost) }} cookies</p>
     </div>
     <div class="row center">
-      <button @click="$store.dispatch('upgrades/buyUpgrades', { name: upgrade.name, count: 1 })">
-        Acheter 1
-      </button>
-      <button @click="$store.dispatch('upgrades/buyUpgrades', { name: upgrade.name, count: 5 })">
-        Acheter 5
-      </button>
-      <button @click="$store.dispatch('upgrades/buyUpgrades', { name: upgrade.name, count: 10 })">
-        Acheter 10
-      </button>
+      <BuyButton :upgrade-name="upgrade.name" :upgradeCost="upgrade.cost" :count="1"></BuyButton>
+      <BuyButton :upgrade-name="upgrade.name" :upgradeCost="upgrade.cost" :count="5"></BuyButton>
+      <BuyButton :upgrade-name="upgrade.name" :upgradeCost="upgrade.cost" :count="10"></BuyButton>
     </div>
   </div>
 </template>
