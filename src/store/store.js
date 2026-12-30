@@ -12,6 +12,9 @@ const localStoragePlugin = (store) => {
       if (typeof saved?.cookies === 'number' && Number.isFinite(saved.cookies)) {
         store.commit('cookies/setCookies', saved.cookies)
       }
+      if (typeof saved?.cookiesPerSecond === 'number' && Number.isFinite(saved.cookiesPerSecond)) {
+        store.commit('cookies/setCookiesPerSecond', saved.cookiesPerSecond)
+      }
       if (saved?.counts && typeof saved.counts === 'object') {
         store.commit('upgrades/setUpgradeCounts', saved.counts)
       }
@@ -32,6 +35,7 @@ const localStoragePlugin = (store) => {
         STORAGE_KEY,
         JSON.stringify({
           cookies: state.cookies.cookies,
+          cookiesPerSecond: state.cookies.cookiesPerSecond,
           counts,
         }),
       )
@@ -49,6 +53,7 @@ export default createStore({
   actions: {
     resetProgress({ commit }) {
       commit('cookies/setCookies', 0)
+      commit('cookies/setCookiesPerSecond', 0)
       commit('upgrades/setUpgradeCounts', {})
       try {
         localStorage.removeItem(STORAGE_KEY)

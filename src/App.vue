@@ -5,6 +5,7 @@ import { useStore } from 'vuex'
 import Cookies from './components/CookiesComponent.vue'
 import CookiesPerSecond from './components/CookiesPerSecondComponent.vue'
 import Upgrade from './components/UpgradeComponent.vue'
+import CookiePopup from './components/CookiePopupComponent.vue'
 
 const cookieImage = `${import.meta.env.BASE_URL}cookie.png`
 const evilBernardImage = `${import.meta.env.BASE_URL}evil-bernard-arnault.jpg`
@@ -61,7 +62,7 @@ const handleReset = () => {
 </script>
 
 <template>
-  <button class="reset-button" @click="handleReset">
+  <button id="reset-button" @click="handleReset">
     Recommencer à zéro
   </button>
 
@@ -86,4 +87,6 @@ const handleReset = () => {
   <br /><br />
 
   <Upgrade v-for="upgrade in $store.getters['upgrades/visibleUpgrades']" :key="upgrade.name" :upgrade="upgrade" />
+
+  <CookiePopup />
 </template>

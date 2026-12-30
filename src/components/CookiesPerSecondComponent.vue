@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { useStore } from 'vuex'
 
 const store = useStore()
-const cookiesPerSecond = computed(() => store.getters['upgrades/cookiesPerSecond'])
+const cookiesPerSecond = computed(() => store.getters['cookies/cookiesPerSecond'])
 const formatNumber = (value) => new Intl.NumberFormat('fr-FR').format(value)
 </script>
 

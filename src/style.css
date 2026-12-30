@@ -68,7 +68,6 @@ img:hover {
 img:active {
   transform: scale(0.95);
 }
-
 @keyframes cookie-spin {
   from { rotate: 0deg; }
   to { rotate: 360deg; }
@@ -85,9 +84,9 @@ img:active {
   padding: 0 50px;
   border-radius: 100px;
   background-color: #e5a04b21;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
   align-self: center;
-  z-index: 99;
+  z-index: 100;
 }
 .row {
   display: flex;
@@ -105,9 +104,6 @@ img:active {
   font-weight: bold;
   color: #a75c00;
 }
-.hidden {
-  display: none;
-}
 
 .upgrade {
   border: 1px dashed rgba(0, 0, 0, 0.2);
@@ -118,18 +114,18 @@ img:active {
   background-color: #fff;
 }
 
-.buy-buttons {
+#buy-buttons {
   flex-wrap: wrap;
   align-items: stretch;
   margin-top: 12px;
 }
-.buy-buttons button {
+#buy-buttons button {
   margin: 0;
   flex: 1 1 150px;
   max-width: 100%;
 }
 
-.reset-button {
+#reset-button {
   position: absolute;
   top: 10px;
   right: 10px;
@@ -138,7 +134,7 @@ img:active {
   background-color: #e3e3e3;
   color: rgba(0, 0, 0, 0.5);
 }
-.reset-button:hover {
+#reset-button:hover {
   color: black;
   background-color: #ff615c53;
 }
@@ -147,4 +143,43 @@ img:active {
   h1 {
     margin-top: 52px;
   }
+}
+
+#cookiepopup {
+  border-radius: 10px;
+  position: fixed;
+  background-color: #3939399e;
+  backdrop-filter: blur(10px);
+  color: #fff;
+  text-align: center;
+  padding: 10px;
+  width: 40%;
+  min-width: 260px;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+  z-index: 200;
+  animation: cookie-popup-fade 5s linear forwards;
+}
+@keyframes cookie-popup-fade {
+  0% { opacity: 1; }
+  40% { opacity: 1; }
+  100% { opacity: 0; }
+}
+#cookiepopup button {
+  margin-top: 10px;
+  color: #fff;
+  border: none;
+  padding: 10px 30px;
+  font-size: 1em;
+  cursor: pointer;
+}
+#cookiepopup button:hover {
+  filter: brightness(1.2);
+}
+#cookiepopup #accept {
+  background-color: #005a08;
+}
+#cookiepopup #deny {
+  background-color: #6f0000;
 }
