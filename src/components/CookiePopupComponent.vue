@@ -3,7 +3,8 @@ const numberFormatter = new Intl.NumberFormat('fr-FR')
 
 const MIN_DELAY_MS = 30_000
 const MAX_DELAY_MS = 120_000
-const FADE_DURATION_MS = 5_000
+const FADE_IN_DURATION_MS = 1_000
+const FADE_OUT_DURATION_MS = 5_000
 const MIN_PERCENT = 0.05
 const MAX_PERCENT = 0.2
 const VIEWPORT_MARGIN = 16
@@ -12,6 +13,7 @@ export default {
   data() {
     return {
       isVisible: false,
+      isClickable: false,
       count: 0,
       affected: 'cookies',
       position: {
@@ -19,6 +21,7 @@ export default {
         left: '0px',
       },
       spawnTimer: null,
+      clickableTimer: null,
       hideTimer: null,
     }
   },
@@ -37,8 +40,10 @@ export default {
   methods: {
     clearTimers() {
       clearTimeout(this.spawnTimer)
+      clearTimeout(this.clickableTimer)
       clearTimeout(this.hideTimer)
       this.spawnTimer = null
+      this.clickableTimer = null
       this.hideTimer = null
     },
     scheduleNextPopup() {
@@ -87,6 +92,7 @@ export default {
     },
     showPopup() {
       this.generateOffer()
+      this.isClickable = false
       this.isVisible = true
 
       this.$nextTick(() => {
@@ -104,13 +110,18 @@ export default {
         }
       })
 
+      clearTimeout(this.clickableTimer)
+      this.clickableTimer = setTimeout(() => {
+        this.isClickable = true
+      }, FADE_IN_DURATION_MS)
+
       clearTimeout(this.hideTimer)
       this.hideTimer = setTimeout(() => {
         this.hide()
-      }, FADE_DURATION_MS)
+      }, FADE_IN_DURATION_MS + FADE_OUT_DURATION_MS)
     },
     accepted() {
-      if (!this.isVisible) return
+      if (!this.isVisible || !this.isClickable) return
 
       if (this.affected === 'cookies') {
         this.$store.commit('cookies/addCookies', this.count)
@@ -119,11 +130,18 @@ export default {
       }
       this.hide()
     },
+    denied() {
+      if (!this.isVisible || !this.isClickable) return
+      this.hide()
+    },
     hide() {
       if (!this.isVisible) return
 
+      clearTimeout(this.clickableTimer)
       clearTimeout(this.hideTimer)
+      this.clickableTimer = null
       this.hideTimer = null
+      this.isClickable = false
       this.isVisible = false
       this.scheduleNextPopup()
     },
@@ -132,7 +150,13 @@ export default {
 </script>
 
 <template>
-  <div v-if="isVisible" id="cookiepopup" ref="popup" :style="position">
+  <div
+    v-if="isVisible"
+    id="cookiepopup"
+    ref="popup"
+    :class="{ 'not-clickable': !isClickable }"
+    :style="position"
+  >
     <h3>Utilisation de cookies</h3>
     <p>
       Ce site ne vole pas et ne vend pas tes données t'inquiète pas.
@@ -140,6 +164,6 @@ export default {
       Allez accepte stp.
     </p>
     <button id="accept" @click="accepted">Accepter les cookies</button>
-    <button id="deny" @click="hide">Refuser les cookies</button>
+    <button id="deny" @click="denied">Refuser les cookies</button>
   </div>
 </template>
